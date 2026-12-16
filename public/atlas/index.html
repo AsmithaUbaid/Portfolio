@@ -558,7 +558,7 @@ function renderSide(){
     TB=tb.map(r=>({l:r[0],h:r[1],mh:r[2],hdb:r[3],n:r[4],a:r[5],t:r[6],ring:close(decRing(r[7]))}));
     MALLS=malls.map(m=>({id:m[0],name:m[1],ring:m[2],op:m[3],pois:m[4]}));
     DATA_READY=true;renderSide();renderList('');
-    const tryAdd=()=>{try{if(map.getStyle())addLayers()}catch(e){}if(!map.getSource('tb'))setTimeout(tryAdd,250)};tryAdd();
+    const tryAdd=()=>{try{if(map.getStyle())addLayers()}catch(e){try{if(map.getLayer('sat'))map.removeLayer('sat');if(map.getSource('sat'))map.removeSource('sat')}catch(_){}}if(!map.getSource('tb'))setTimeout(tryAdd,250)};tryAdd();
     wire();toast('');
     const goIntro=()=>{if(map.getSource('tb'))intro();else setTimeout(goIntro,250)};if(map.loaded())goIntro();else map.once('idle',goIntro);
   }catch(err){toast('Could not load data: '+err.message)}
