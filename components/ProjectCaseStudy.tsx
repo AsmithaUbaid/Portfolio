@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Target, Sparkles, Wrench, LineChart, Scale, Trophy } from "lucide-react";
+import { ChevronDown, Target, Sparkles, Wrench, LineChart, Scale, Trophy, ExternalLink } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { Reveal } from "./Reveal";
@@ -83,7 +83,7 @@ export function ProjectCaseStudy({ project, index }: { project: Project; index: 
                 <SubBlock icon={<Target size={14} />} title="Problem">
                   {project.problem}
                 </SubBlock>
-                <SubBlock icon={<Sparkles size={14} />} title="Why AI">
+                <SubBlock icon={<Sparkles size={14} />} title={project.whyLabel ?? "Why AI"}>
                   {project.whyAI}
                 </SubBlock>
               </div>
@@ -150,6 +150,18 @@ export function ProjectCaseStudy({ project, index }: { project: Project; index: 
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-foreground">{project.result}</p>
               </div>
+
+              {project.link && (
+                <a
+                  href={project.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full border border-accent-blue/40 px-4 py-2 text-sm font-medium text-accent-blue transition-colors hover:bg-accent-blue/10"
+                >
+                  {project.link.label}
+                  <ExternalLink size={14} />
+                </a>
+              )}
             </div>
           </motion.div>
         )}

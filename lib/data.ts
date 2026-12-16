@@ -39,6 +39,22 @@ export type ExperienceEntry = {
 
 export const experience: ExperienceEntry[] = [
   {
+    role: "AI & Automation Intern",
+    company: "Ascentium",
+    start: "Oct 2026",
+    end: "Present",
+    summary:
+      "Builds LLM-based document extraction and automation from business requirements, and helps modernise a legacy share-registry platform.",
+    highlights: [
+      "Built a Python document parsing and field-extraction service on Azure OpenAI and Azure AI Document Intelligence, replacing manual data entry.",
+      "Added production safeguards: schema validation of extracted fields, automatic retries, and confidence-based routing of low-confidence results to human review.",
+      "Built an evaluation harness that scores each document on accuracy, latency and cost, used to compare models and prompts before release.",
+      "Helping move a legacy share-registry system to a TypeScript, React and PostgreSQL web app with audit trails, role-based access and UAT-tested releases, including corporate-action workflows (IPOs, rights and bonus issues, cash offers, ESOS).",
+      "Migrated shareholder, holding, certificate and corporate-action history with SQL scripts that reconcile every record and total against the legacy source.",
+    ],
+    tags: ["Azure OpenAI", "Document Intelligence", "Human-in-the-loop", "TypeScript", "React", "PostgreSQL"],
+  },
+  {
     role: "Staff Software Engineer",
     company: "Palo Alto Networks",
     start: "Jun 2025",
@@ -131,6 +147,10 @@ export type Project = {
   diagram: { nodes: DiagramNode[]; edges: DiagramEdge[] };
   tags: string[];
   featured: boolean;
+  /** Heading for the whyAI block; defaults to "Why AI". */
+  whyLabel?: string;
+  /** Optional live demo link. */
+  link?: { href: string; label: string };
 };
 
 export const projects: Project[] = [
@@ -306,6 +326,61 @@ export const projects: Project[] = [
     },
     tags: ["UiPath", "Agentic Automation", "RPA", "Email Automation", "UI Automation", "Governance"],
     featured: false,
+  },
+  {
+    slug: "sg-floor-plan-atlas",
+    name: "SG Floor Plan Atlas",
+    oneLiner:
+      "An interactive map of 126,695 Singapore buildings, each coloured by the most detailed open floor-plan data that exists for it.",
+    problem:
+      "Floor plans in Singapore are scattered across many places: indoor maps in OpenStreetMap, NTU's MazeMap, NUS room data, mall directories, and official plans that only exist as PDFs or app maps. There is no single view of where good floor-plan data exists and where it doesn't.",
+    whyLabel: "Why this approach",
+    whyAI:
+      "The question is about coverage, so the design colours each building by its best available data tier, from indoor floor plans down to massing only, instead of by building type. That makes gaps visible at a glance, and clicking any building shows what exists for it and where it comes from.",
+    contribution:
+      "Designed and built the whole product: gathered and merged the open datasets, ranked every building into six data tiers, and built a single-page MapLibre map with Explore, Coverage and Sources tabs, 2D and 3D views, streets, light and satellite base maps, and building details on click. Floor labels follow the Singapore convention (L1 for ground, B1 for basement) rather than OpenStreetMap's level 0.",
+    evaluation: [
+      { label: "Buildings mapped", value: "126,695" },
+      { label: "Data tiers", value: "6, from indoor plans to massing only" },
+      { label: "Accessibility", value: "ARIA labels, reduced-motion support" },
+    ],
+    tradeoffs: [
+      {
+        decision: "Colour by data quality, not building type",
+        reasoning:
+          "The map answers one question, \"what floor-plan data exists here?\", so the legend is ordered from richest to thinnest data and coverage gaps stand out immediately.",
+      },
+      {
+        decision: "Single self-contained page",
+        reasoning:
+          "All building data ships gzip-compressed inside the page, so it can be shared and opened with no backend. The cost is a larger first load, which is the next thing to improve.",
+      },
+      {
+        decision: "Local floor naming over raw source data",
+        reasoning:
+          "OpenStreetMap counts the ground floor as level 0. Showing it as L1, with basements as B1, matches what people see in Singapore lifts.",
+      },
+    ],
+    result:
+      "A working public map that shows, for any building in Singapore, the best open floor-plan source available, with links back to every dataset it draws on.",
+    diagram: {
+      nodes: [
+        { id: "sources", label: "Open Data", sublabel: "Input", detail: "OpenStreetMap, NTU MazeMap, NUS rooms, HDB, data.gov.sg, mall directories and official building maps.", col: 0, row: 0 },
+        { id: "merge", label: "Merge & Rank", sublabel: "Data", detail: "Matches each source to buildings and assigns each building its most detailed available tier.", col: 1, row: 0 },
+        { id: "pack", label: "Compressed Bundle", sublabel: "Delivery", detail: "Building data is gzip-compressed and embedded in the page, so it runs without a backend.", col: 2, row: 0 },
+        { id: "map", label: "MapLibre Map", sublabel: "Interface", detail: "Buildings coloured by tier, with 2D and 3D views and streets, light and satellite base maps.", col: 3, row: 0 },
+        { id: "detail", label: "Building Details", sublabel: "Interaction", detail: "Click any building to see its floors, rooms or shops, and links to the original sources.", col: 4, row: 0 },
+      ],
+      edges: [
+        { source: "sources", target: "merge" },
+        { source: "merge", target: "pack" },
+        { source: "pack", target: "map" },
+        { source: "map", target: "detail" },
+      ],
+    },
+    tags: ["Product Design", "UX", "Data Visualisation", "Open Data", "MapLibre GL"],
+    featured: false,
+    link: { href: "/atlas/index.html", label: "Open the live map" },
   },
 ];
 
